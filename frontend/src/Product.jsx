@@ -34,7 +34,7 @@ export default function Product(props) {
         <div className="card-body">
           <h5 className="card-title">{productObject.name}</h5>
           <h6>Category: {productObject.category}</h6>
-          <p className="card-text">{productObject.description.slice(0,50)} <a href="">Read More</a> </p>
+          <p className="card-text">{(productObject.description || "").slice(0,50)} <NavLink to={`/details/${productObject.id}`}>Read More</NavLink> </p>
           <p>Price: <strong>Rs. {productObject.price}</strong></p>
           <NavLink to={`/details/${productObject.id}`} className="btn btn-primary">Details</NavLink>
          {
