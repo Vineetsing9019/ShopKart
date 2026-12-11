@@ -19,7 +19,7 @@ function App() {
   function doLogout(){
     localStorage.clear();
     alert("Logged out successfully!!");
-    window.location.href="/";
+    window.location.href=import.meta.env.BASE_URL;
   }
 
 

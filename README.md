@@ -9,6 +9,17 @@ A full stack shopping app: a **Spring Boot REST API** with **JWT login** and **U
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 
+## Live demo
+
+**Try it: https://vineetsing9019.github.io/ShopKart/** (React front end on GitHub Pages, API on Render)
+
+| Login | Email | Password |
+|---|---|---|
+| User | demo@shopkart.com | demo@123 |
+| Admin | admin@shopkart.com | admin@123 |
+
+The API runs on Render's free plan, so the first request after a quiet spell can take up to a minute. The online demo uses the `demo` Spring profile: an in-memory H2 database filled with sample products on every start (`DemoData.java`), so it needs no MySQL server and resets itself.
+
 ## Features
 
 - Register and log in; the server returns a **JWT** that the React app sends with every request.

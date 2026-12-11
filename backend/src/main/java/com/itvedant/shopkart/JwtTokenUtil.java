@@ -7,6 +7,7 @@ import javax.crypto.SecretKey;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -26,8 +27,12 @@ public class JwtTokenUtil {
 	
 	//generate the below key once at begining 
 //	Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
-	private final String jwtSecret = "YhPCzFiJ5rYtjDgASrOBsUS9r05ZK8pR7bIbhVR7ZIs="; // key
-	private final SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+	// key: set JWT_SECRET on a server; the default is only for running on your own PC
+	private final SecretKey key;
+
+	public JwtTokenUtil(@Value("${jwt.secret:YhPCzFiJ5rYtjDgASrOBsUS9r05ZK8pR7bIbhVR7ZIs=}") String jwtSecret) {
+		this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+	}
 	private final String jwtIssuer = "example.com";// issuer, its optional
 		
 //	public JwtTokenUtil() {

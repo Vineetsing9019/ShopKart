@@ -36,12 +36,8 @@ public class UserService {
 		user.setUsername(dto.getUsername());
 		user.setEmail(dto.getEmail());
 		user.setMobile(dto.getMobile());
-		if(dto.getRoles()==null) {
-			user.setRoles(Arrays.asList("ROLE_USER"));
-		}
-		else {
-			user.setRoles(dto.getRoles());
-		}
+		// Everyone who signs up is a normal user. Admins are made in the database, never from the sign-up form.
+		user.setRoles(Arrays.asList("ROLE_USER"));
 		user.setPassword(encoder.encode(dto.getPassword()));
 		
 		User savedUser = userRepository.save(user);

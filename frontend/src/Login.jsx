@@ -34,7 +34,7 @@ export default function Login() {
         localStorage.setItem("roles", decodedToken.roles);
         localStorage.setItem("username", decodedToken.username);
         // navigate("/");
-        window.location.href="/";
+        window.location.href=import.meta.env.BASE_URL;
       }
     })
     .catch(err => {
@@ -44,9 +44,17 @@ export default function Login() {
   }
 
   return (
-    <div className="col-4 mx-auto border rounded shadow p-3 mt-3">
+    <div className="col-11 col-md-6 col-lg-4 mx-auto border rounded shadow p-3 mt-3">
       <form>
         <h3>Login</h3>
+        {import.meta.env.PROD && (
+          <div className="alert alert-info small">
+            Online demo logins<br/>
+            User: <b>demo@shopkart.com</b> / <b>demo@123</b><br/>
+            Admin: <b>admin@shopkart.com</b> / <b>admin@123</b><br/>
+            The first load can take up to a minute (free server).
+          </div>
+        )}
         {
           loginError &&
           <div className='alert alert-danger' role="alert">
