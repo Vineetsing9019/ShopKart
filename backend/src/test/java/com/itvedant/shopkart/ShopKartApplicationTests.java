@@ -1,4 +1,4 @@
-package com.itvedant.shop_kart;
+package com.itvedant.shopkart;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
