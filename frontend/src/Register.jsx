@@ -29,7 +29,10 @@ function doRegister(formData){
     })
     .then(data => {
       // console.log(data);
-      setError(data.message);
+      // data is undefined after a successful register (we already navigated to login)
+      if(data){
+        setError(data.message);
+      }
     })
   }
   else {

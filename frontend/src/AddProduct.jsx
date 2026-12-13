@@ -29,8 +29,6 @@ export default function AddProduct() {
     }
    })
    .catch(err => console.log(err));
-
-   navigate("/");
  }
   
 return (

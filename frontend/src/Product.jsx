@@ -27,7 +27,7 @@ export default function Product(props) {
   }
   
   return (
-    <div className="col-4 mt-2">
+    <div className="col-12 col-md-4 mt-2">
       {/* Card  - {name} */}
       <div className="card card-hover" style={{ width: "100%" }}>
         <img src={productObject.imagePath} className="card-img-top" alt="..." height="200px" />

@@ -79,7 +79,7 @@ export default function Home() {
             Current count { count }
         </button> */}
         <div className="row mt-2">
-            <div className='col-2'>
+            <div className='col-6 col-md-2'>
                 <select className="form-select" onChange={()=>setSelectedCategory(event.target.value)} >
                 <option value="">All</option>
                 {
@@ -90,15 +90,15 @@ export default function Home() {
                 }
                 </select>
             </div> 
-            <div className="col-2">
+            <div className="col-6 col-md-2">
                 <input className='form-control' type="text" placeholder="search by name" 
                 onChange={() => setName(event.target.value)}/>
             </div> 
-            <div className="col-2">
+            <div className="col-6 col-md-2">
                 <input className='form-control' type="text" placeholder="enter max price"
                 onChange={() => setMaxPrice(event.target.value)}/>
             </div> 
-            <button className='col-2 btn btn-link '
+            <button className='col-6 col-md-2 btn btn-link '
             onClick={() => setDirection(direction==='asc'?'desc':'asc')}>
                 {direction==='desc' ? 'Low-High' : 'High-Low'}</button>         
         </div>

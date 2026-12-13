@@ -101,13 +101,13 @@ function App() {
         </nav>
       </div>
       <div className="row">
-        <div className="col-2 bg-tertiary">
+        <div className="col-12 col-md-2 bg-tertiary">
             <h5><a href="">All</a></h5>
             <h5><a href="">Electronics</a></h5>
             <h5><a href="">Fresh Veggies</a></h5>
             <h5><a href="">Furniture</a></h5>            
         </div>
-        <div className="col-10">
+        <div className="col-12 col-md-10">
           <Outlet /> 
           {/* its a placeholder that renders the child component */}
         </div>

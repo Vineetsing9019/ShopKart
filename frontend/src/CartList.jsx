@@ -65,6 +65,7 @@ export default function CartList() {
                                         <input type="number"
                                         value={cartObj.quantity}
                                         min="1" 
+                                        readOnly
                                         style={{width:"30%"}}/>
                                         <button className=' m-1 btn btn-danger'
                                         onClick={()=>deleteCart(cartObj.id, cartObj.product.name)}>Delete</button>

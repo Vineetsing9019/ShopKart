@@ -36,6 +36,10 @@ export default function Login() {
         // navigate("/");
         window.location.href=import.meta.env.BASE_URL;
       }
+      else{
+        // no token in the reply (wrong email or password)
+        setLoginError("Please provide valid email and password");
+      }
     })
     .catch(err => {
       // login failed
