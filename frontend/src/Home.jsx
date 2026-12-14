@@ -9,6 +9,8 @@ export default function Home() {
     const [name, setName] = useState(null);
     const [maxPrice, setMaxPrice] = useState(null);
     const [direction, setDirection] = useState('asc');
+    // true until the first product list arrives (the free online server can take a minute to wake up)
+    const [loading, setLoading] = useState(true);
 
     function searchProducts(){
         //console.log(selectedCategory, name, maxPrice);
@@ -29,8 +31,8 @@ export default function Home() {
         
         fetch(`${import.meta.env.VITE_API_URL}/search-products?${urlParams.toString()}`)
         .then(resp => resp.json())
-        .then(data => setAllProducts(data))
-        .catch(err => console.log(err));
+        .then(data => { setAllProducts(data); setLoading(false); })
+        .catch(err => { console.log(err); setLoading(false); });
 
     }
 
@@ -103,6 +105,15 @@ export default function Home() {
                 {direction==='desc' ? 'Low-High' : 'High-Low'}</button>         
         </div>
         <h4>Product List</h4>
+        {loading &&
+            <div className="alert alert-info">
+                <span className="spinner-border spinner-border-sm me-2"></span>
+                Loading products... The free online server may take up to a minute to wake up. Please wait.
+            </div>
+        }
+        {!loading && allProducts.length === 0 &&
+            <div className="alert alert-secondary">No products found. Try another name, price or category.</div>
+        }
         <div className="row">
         { allProducts && 
             allProducts.map(prodObj => <Product key={prodObj.id}  obj={prodObj} name={prodObj.title} />)
