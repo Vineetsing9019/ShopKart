@@ -12,36 +12,32 @@ import org.springframework.web.bind.annotation.RestController;
 import com.itvedant.shopkart.models.Product;
 import com.itvedant.shopkart.services.ProductService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Catalogue", description = "Categories and product search (public)")
 @RestController
 public class ProductController {
 	@Autowired
 	private ProductService service;
-	
+
+	@Operation(summary = "List all product categories")
 	@GetMapping("/categories")
 	public ResponseEntity<?> getCategories(){
 		return new ResponseEntity<>(service.getAllCategories(),HttpStatus.OK);
 	}
-	
+
+	@Operation(summary = "Search products",
+			description = "Every filter is optional: category (exact), name (contains), maxPrice, and sort by price (ASC or DESC).")
 	@GetMapping("/search-products")
 	public ResponseEntity<?> getProductsByCriteria(
-			@RequestParam(name="category", required = false)  String category,
-			@RequestParam(name="name", required = false)  String name,
-			@RequestParam(name="maxPrice", required = false)  Integer maxPrice,
-			@RequestParam(name="sort", required = false)  String sortDirection
+			@Parameter(description = "Exact category, e.g. Laptop") @RequestParam(name="category", required = false)  String category,
+			@Parameter(description = "Part of the product name") @RequestParam(name="name", required = false)  String name,
+			@Parameter(description = "Highest price in rupees") @RequestParam(name="maxPrice", required = false)  Integer maxPrice,
+			@Parameter(description = "ASC or DESC (by price)") @RequestParam(name="sort", required = false)  String sortDirection
 			){
-		System.out.println("Searchin Products: "+category+" "+name+" "+maxPrice+ " "+sortDirection);
 		List<Product> requiredProducts = service.getProductsByCriteria(category, name,maxPrice,sortDirection);
 		return new ResponseEntity<>(requiredProducts, HttpStatus.OK);
-		
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 }

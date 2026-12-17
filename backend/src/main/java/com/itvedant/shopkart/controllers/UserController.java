@@ -21,9 +21,13 @@ import com.itvedant.shopkart.models.User;
 import com.itvedant.shopkart.models.UserDto;
 import com.itvedant.shopkart.services.UserService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 //@CrossOrigin(origins = {"http://localhost:5173"})
+@Tag(name = "Auth", description = "Sign up and log in (log in returns a JWT)")
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -37,12 +41,20 @@ public class UserController {
 	@Autowired
 	private AuthenticationManager authenticationManager;
 
+	@Operation(summary = "Register a new user",
+			description = "Creates a normal USER account. The email must be unique; the password is stored with BCrypt.")
+	@ApiResponse(responseCode = "201", description = "Registered successfully")
+	@ApiResponse(responseCode = "400", description = "Invalid input or email already used")
 	@PostMapping("/register")
 	public ResponseEntity<?> registerUser(@RequestBody @Valid UserDto dto) {
 		User user = userService.registerUser(dto);
 		return new ResponseEntity<>("Registered successfully", HttpStatus.CREATED);
 	}
 	
+	@Operation(summary = "Log in and get a JWT",
+			description = "Returns { \"jwtToken\": \"...\" }. Send it as 'Authorization: Bearer <token>' (use the Authorize button above).")
+	@ApiResponse(responseCode = "200", description = "Logged in, token returned")
+	@ApiResponse(responseCode = "401", description = "Wrong email or password")
 	@PostMapping("/login")
 	public ResponseEntity<?> authenticateUser(@RequestBody LoginDto dto) {
 		try {

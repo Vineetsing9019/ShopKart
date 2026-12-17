@@ -60,7 +60,9 @@ public class SecurityConfiguration {
 		.csrf(csrf->csrf.disable())
 		.cors(Customizer.withDefaults())
 		.authorizeHttpRequests(auth -> 
-				auth.requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
+				// API docs are public (Swagger UI and the OpenAPI JSON)
+				auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+				.requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.PUT, "/products/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.GET,"/users").hasRole("ADMIN")
