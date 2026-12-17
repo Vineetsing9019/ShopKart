@@ -55,7 +55,7 @@ public class JwtTokenUtil {
 			    // 3. Metadata and security
 			    .issuer(jwtIssuer)
 			    .issuedAt(new Date())
-			    .expiration(new Date(System.currentTimeMillis() + (2 * 60 * 1000))) // 2 Minutes
+			    .expiration(new Date(System.currentTimeMillis() + (24 * 60 * 60 * 1000))) // 24 hours
 			    .signWith(key)
 			    .compact();	// encode
 	}

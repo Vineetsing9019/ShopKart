@@ -57,7 +57,7 @@ export default function Details() {
                         <h5 className="card-title">Brand: {selectedProdObj.brand}</h5>
                         <p>{selectedProdObj.description}</p>                     
                         <p>Return Policy: {selectedProdObj.returnPolicy}</p>
-                        <p><strong>Price: $ {selectedProdObj.price}</strong></p>
+                        <p><strong>Price: Rs. {selectedProdObj.price}</strong></p>
                         <button className="btn btn-primary"
                         onClick={()=>addToCart(selectedProdObj.id)}
                         >Add To Cart</button>
