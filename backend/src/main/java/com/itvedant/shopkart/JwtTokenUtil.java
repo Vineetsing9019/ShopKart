@@ -15,6 +15,7 @@ import com.itvedant.shopkart.models.User;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
@@ -109,7 +110,12 @@ public class JwtTokenUtil {
 //			System.out.println("Jwt claims string is empty - %s"+e.getMessage());
 			errorMessage = "Jwt claims string is empty";
 		}
-		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, errorMessage);
-//		return false;
+		catch (JwtException e) {
+			errorMessage = "Invalid Jwt token";
+		}
+		// a bad or expired token is treated like no token: the request goes on without a user,
+		// so a protected API answers 401 instead of a server error
+		System.out.println("JWT rejected: " + errorMessage);
+		return false;
 	}
 }
