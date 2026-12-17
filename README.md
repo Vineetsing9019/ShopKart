@@ -2,6 +2,7 @@
 
 A full stack shopping app: a **Spring Boot REST API** with **JWT login** and **USER / ADMIN roles**, a **MySQL** database, and a **React** front end.
 
+[![CI](https://github.com/Vineetsing9019/ShopKart/actions/workflows/ci.yml/badge.svg)](https://github.com/Vineetsing9019/ShopKart/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4-6DB33F?logo=springboot&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Spring_Security-JWT-6DB33F?logo=springsecurity&logoColor=white)
