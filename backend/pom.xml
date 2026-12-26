@@ -114,7 +114,7 @@
 		<dependency>
 		    <groupId>com.razorpay</groupId>
 		    <artifactId>razorpay-java</artifactId>
-		    <version>1.4.8</version> 
+		    <version>1.4.11</version> 
 		</dependency>
 		<dependency>
 			<!-- Swagger UI at /swagger-ui.html, OpenAPI JSON at /v3/api-docs (springdoc 3.0.x is built for Spring Boot 4.0.x) -->
