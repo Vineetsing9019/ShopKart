@@ -64,7 +64,6 @@ public class UserController {
 
 			SecurityContextHolder.getContext().setAuthentication(authentication);
 			User authUser = (User) authentication.getPrincipal();
-//			System.out.println("User Controller:"+user);
 			Token t = new Token();
 			t.jwtToken = jwtTokenUtil.generateToken(authUser);
 			return new ResponseEntity<>(t,HttpStatus.OK);

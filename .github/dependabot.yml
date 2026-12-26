@@ -1,0 +1,27 @@
+# Dependabot opens a pull request when a library has a newer version (checked once a week).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      spring:
+        patterns: ["org.springframework*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      react:
+        patterns: ["react", "react-dom", "react-router-dom", "@types/react*"]
+      build-tools:
+        patterns: ["vite", "@vitejs/*", "eslint*", "@eslint/*", "@babel/*", "@rolldown/*", "babel-plugin-*", "globals"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

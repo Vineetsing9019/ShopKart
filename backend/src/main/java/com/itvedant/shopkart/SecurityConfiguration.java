@@ -17,6 +17,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -61,6 +62,13 @@ public class SecurityConfiguration {
 		http
 		.csrf(csrf->csrf.disable())
 		.cors(Customizer.withDefaults())
+		// security headers on every reply
+		.headers(headers -> headers
+				.contentTypeOptions(Customizer.withDefaults())            // X-Content-Type-Options: nosniff
+				.frameOptions(frame -> frame.deny())                       // X-Frame-Options: DENY
+				.httpStrictTransportSecurity(hsts -> hsts                  // Strict-Transport-Security (sent on https)
+						.includeSubDomains(true).maxAgeInSeconds(31536000))
+				.referrerPolicy(ref -> ref.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
 		.authorizeHttpRequests(auth -> 
 				// API docs are public (Swagger UI and the OpenAPI JSON)
 				auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()

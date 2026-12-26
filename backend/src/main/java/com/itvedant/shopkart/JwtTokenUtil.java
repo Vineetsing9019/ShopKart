@@ -5,6 +5,8 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,6 +27,8 @@ import io.jsonwebtoken.security.SignatureException;
 
 @Component
 public class JwtTokenUtil {
+
+	private static final Logger log = LoggerFactory.getLogger(JwtTokenUtil.class);
 	
 	//generate the below key once at begining 
 //	Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
@@ -37,8 +41,6 @@ public class JwtTokenUtil {
 	private final String jwtIssuer = "example.com";// issuer, its optional
 		
 //	public JwtTokenUtil() {
-//		System.out.println("KEY: "+Encoders.BASE64.encode(key.getEncoded()));
-//		System.out.println();
 //	}
 	
 	public String generateToken(User user) {
@@ -91,23 +93,18 @@ public class JwtTokenUtil {
 	        return true;
 	    }
 		catch (SignatureException e) {
-//			System.out.println("Invalid Jwt signature - %s"+e.getMessage());
 			errorMessage = "Invalid Jwt signature";
 		}
 		catch (MalformedJwtException e) {
-//			System.out.println("Invalid Jwt token - %s"+e.getMessage());
 			errorMessage = "Invalid Jwt token";
 		}
 		catch (ExpiredJwtException e) {
-//			System.out.println("Expired Jwt token - %s"+e.getMessage());
 			errorMessage = "Expired Jwt token";
 		}
 		catch (UnsupportedJwtException e) {
-//			System.out.println("Unsupported Jwt token - %s"+e.getMessage());
 			errorMessage = "Unsupported Jwt token";
 		}
 		catch (IllegalArgumentException e) {
-//			System.out.println("Jwt claims string is empty - %s"+e.getMessage());
 			errorMessage = "Jwt claims string is empty";
 		}
 		catch (JwtException e) {
@@ -115,7 +112,7 @@ public class JwtTokenUtil {
 		}
 		// a bad or expired token is treated like no token: the request goes on without a user,
 		// so a protected API answers 401 instead of a server error
-		System.out.println("JWT rejected: " + errorMessage);
+		log.warn("JWT rejected: {}", errorMessage);
 		return false;
 	}
 }

@@ -2,6 +2,7 @@ package com.itvedant.shopkart.repositories;
 
 import java.util.List;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -23,4 +24,22 @@ JpaSpecificationExecutor<Product>{
 	// 2. use alias name e.g. 'p'
 	@Query("select distinct p.category from Product p")
 	public List<String> findDistinctCategories();
+
+	// A product was added, changed or deleted: forget the saved category list,
+	// so GET /categories reads it from the database again.
+	@Override
+	@CacheEvict(cacheNames = "categories", allEntries = true)
+	<S extends Product> S save(S product);
+
+	@Override
+	@CacheEvict(cacheNames = "categories", allEntries = true)
+	void deleteById(Integer id);
+
+	@Override
+	@CacheEvict(cacheNames = "categories", allEntries = true)
+	void delete(Product product);
+
+	@Override
+	@CacheEvict(cacheNames = "categories", allEntries = true)
+	void deleteAll();
 }

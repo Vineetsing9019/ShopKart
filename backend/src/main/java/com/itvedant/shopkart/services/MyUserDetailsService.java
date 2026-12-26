@@ -1,5 +1,7 @@
 package com.itvedant.shopkart.services;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -16,6 +18,8 @@ import com.itvedant.shopkart.repositories.UserRepository;
 @Service
 public class MyUserDetailsService implements UserDetailsService {
 
+	private static final Logger log = LoggerFactory.getLogger(MyUserDetailsService.class);
+
 	@Autowired
 	private UserRepository userRepository;
 	
@@ -23,7 +27,7 @@ public class MyUserDetailsService implements UserDetailsService {
 	@Transactional
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		// db, get the user based on email
-		System.out.println("Logged in user email:"+email);
+		log.debug("Loading the user for a login or a token");
 		User dbUser = userRepository.findByEmail(email)
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Please enter the valid email address"));
 		// we need to create the UserDetails object... 
