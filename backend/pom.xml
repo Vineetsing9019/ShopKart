@@ -120,7 +120,7 @@
 			<!-- Swagger UI at /swagger-ui.html, OpenAPI JSON at /v3/api-docs (springdoc 3.0.x is built for Spring Boot 4.0.x) -->
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>3.0.3</version>
+			<version>3.3.0</version>
 		</dependency>
 		<dependency>
 			<!-- springdoc needs Boot's HATEOAS module to describe the Spring Data REST endpoints (/products, /carts, /users) -->
