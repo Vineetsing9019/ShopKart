@@ -46,6 +46,20 @@ The API runs on Render's free plan, so the first request after a quiet spell can
 - **Docker Compose** file that starts MySQL, the API and the front end together.
 - **Postman collection** with test scripts for every main API.
 
+## Production-ready parts
+
+| Part | What it does |
+|---|---|
+| Flyway migrations | The tables are made from SQL files in `backend/src/main/resources/db/migration` (V1 baseline, V2 indexes). Hibernate only checks them (`ddl-auto=validate`). |
+| Health check | `GET /actuator/health` shows if the app and the database are up. |
+| Request id in logs | Every request gets an id (`X-Request-Id` header) that is printed on each log line, so one request can be traced. |
+| Security headers | HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy` on every reply. |
+| Paging and sorting | `GET /search-products?page=0&size=9&sortBy=price&sort=ASC` returns one page (`content`, `totalPages`, ...). Without `page` it returns the whole list. |
+| Indexes | On `product.category`, `product.price` and `product.name`, the columns the search uses. |
+| Cache | The category list is kept in memory with Caffeine and cleared when a product changes. |
+| Speed | gzip for JSON, `open-in-view=false`, a small HikariCP pool, lazy-loaded React pages. Lighthouse (mobile): performance 97, accessibility 100. |
+| CI and Dependabot | GitHub Actions runs the tests and builds on every push; Dependabot checks Maven, npm and Actions versions every week. |
+
 ## Tech stack
 
 | Part | Built with |
